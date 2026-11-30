@@ -1,6 +1,3 @@
--- Banco de dados do Sistema de Entregas
--- Compatível com os arquivos PHP do repositório.
-
 CREATE DATABASE IF NOT EXISTS `entregas`
     DEFAULT CHARACTER SET utf8mb4
     COLLATE utf8mb4_general_ci;
@@ -37,10 +34,7 @@ CREATE TABLE IF NOT EXISTS `entregas` (
         FOREIGN KEY (`id_entregador`) REFERENCES `usuarios` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Cadastro inicial do gerente:
--- E-mail: gerente@entregas.com
--- Senha: 123456
--- Execute este INSERT apenas uma vez.
+
 INSERT INTO `usuarios` (`nome`, `email`, `senha`, `tipo`)
 SELECT 'Gerente', 'gerente@entregas.com', SHA2('123456', 256), 'gerente'
 WHERE NOT EXISTS (

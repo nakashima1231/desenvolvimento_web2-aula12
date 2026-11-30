@@ -10,7 +10,7 @@ if(isset($_POST['email']) && isset($_POST['senha'])) {
     $stm2->execute();
     $resultado = $stm2->fetch(PDO::FETCH_ASSOC);
 
-    if(isset($resultado['id'])) { 
+    if(isset($resultado['id'])) {
         if(hash_equals(strtolower($resultado['senha']), $senha)) {
             session_start();
             $_SESSION['id_usuario'] = $resultado['id'];
@@ -22,6 +22,9 @@ if(isset($_POST['email']) && isset($_POST['senha'])) {
                 exit;
             } else if($resultado['tipo'] == "entregador") {
                 header("Location: visualizarEntregas.php");
+                exit;
+            } else if($resultado['tipo'] == "gerente") {
+                header("Location: painelGerente.php");
                 exit;
             }
         } else {
